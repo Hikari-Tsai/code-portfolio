@@ -14,24 +14,69 @@ const projects = [
   },
   {
     index: "02",
-    name: "TrackMate",
-    type: "AI-ASSISTED PRO TOOLS WORKFLOW",
-    description:
-      "結合檔名規則與本機 ONNX 模型辨識 stems，整理軌名、分類與顏色，偵測假立體聲及 BPM。透過 Avid PTSL 匯入 Pro Tools 並核對結果；Windows 已提供建置，仍待實機驗證。",
-    stack: ["Flutter", "Python / ONNX", "Pro Tools PTSL"],
-    href: "https://github.com/Hikari-Tsai/TrackMate",
-  },
-  {
-    index: "03",
     name: "karaoke-battle",
     type: "LOCAL MUSIC AI · LIVE PITCH",
     description:
-      "以 Flutter 與 C++ 原生引擎整合本機人聲分離、旋律轉譜、即時音高及演唱評分，支援音符修正與回放。使用上游預訓練模型，其中 GAME 權重受非商業授權限制。",
+      "以 Flutter 與 C++ 原生引擎在本機完成人聲分離、旋律轉譜、即時音高與演唱評分。2.0 加入 Whisper 歌詞對時、合唱模式、伴奏對齊、OBS 歌單與直播應援；對戰功能尚未開放。使用上游預訓練模型，GAME 權重受非商業授權限制。",
     stack: ["Flutter / Dart", "C++ / FFI", "ONNX Runtime"],
     href: "https://github.com/Hikari-Tsai/karaoke-battle",
   },
   {
+    index: "03",
+    name: "TrackMate",
+    type: "AI-ASSISTED PRO TOOLS WORKFLOW",
+    description:
+      "結合檔名規則與本機 ONNX 模型（上游 Qwen3-Embedding、Meta PE-AV、Beat This!）辨識 stems，整理軌名、分類與顏色，偵測假立體聲及 BPM。可先試聽再透過 Avid PTSL 匯入 Pro Tools 並核對；Windows 僅有 CI 建置，仍待實機驗證。",
+    stack: ["Flutter", "Python / ONNX", "Pro Tools PTSL"],
+    href: "https://github.com/Hikari-Tsai/TrackMate",
+  },
+  {
     index: "04",
+    name: "Hugging Face Spaces",
+    type: "BROWSER MUSIC AI · ONNX MODELS",
+    description:
+      "12 個靜態 Space，在瀏覽器內做 BPM、調性、歌聲轉 MIDI、歌詞對時、伴奏分離比較與演唱評分，音檔不上傳。多數模型是上游作品的 ONNX 轉換或鏡像並註明出處；GAME、Essentia 權重限非商業使用。",
+    stack: ["ONNX Runtime Web", "WebGPU / WASM", "Model Cards"],
+    href: "https://huggingface.co/aaatmy",
+  },
+  {
+    index: "05",
+    name: "ktv-charts",
+    type: "KARAOKE CHART DATA · DAILY",
+    description:
+      "每日彙整台灣與日本 KTV、KKBOX 及 VTuber 翻唱排行，補上試聽、ISRC 出版資訊、BPM、曲風標籤與副歌音域。BPM 與標籤為模型對 30 秒試聽的估計；與各平台無關，Essentia、GAME 權重限非商業使用。",
+    stack: ["Python", "GitHub Actions", "ONNX"],
+    href: "https://github.com/Hikari-Tsai/ktv-charts",
+  },
+  {
+    index: "06",
+    name: "duet-arranger",
+    type: "LYRICS ML · DUET SPLITTING",
+    description:
+      "把獨唱歌詞分成 A／B／合唱三部並匯出 KTV 字幕，以自行訓練的梯度提升樹搭配動態規劃平衡兩人演唱時間。只看歌詞與時間、不看音高；與原唱分配的一致度有限，訓練資料不公開。",
+    stack: ["scikit-learn", "ONNX", "Dynamic Programming"],
+    href: "https://github.com/Hikari-Tsai/duet-arranger",
+  },
+  {
+    index: "07",
+    name: "Semitone",
+    type: "MUSIC THEORY · MICROTONAL",
+    description:
+      "依 LΛMPLIGHT 的 Shasavistic 樂理產生和弦進行，可用純律、41edo 或 12edo 試聽，匯出含 pitch bend 的 MIDI，並說明 12 平均律樂器的彈法。非官方實作，理論歸原作者，商業使用需先聯繫原作者。",
+    stack: ["JavaScript", "Tone.js", "MIDI"],
+    href: "https://github.com/Hikari-Tsai/Semitone",
+  },
+  {
+    index: "08",
+    name: "plugin-analyzer",
+    type: "AUDIO PLUG-IN MEASUREMENT",
+    description:
+      "量測 VST3／AU 外掛的頻率響應、THD／IMD、aliasing、動態、殘響與 CPU，並提供 CLI 與 MCP 介面。依公開 DSP 方法撰寫；二進位檔含 JUCE（AGPLv3），AAX 未簽署，部分動態量測為近似值。",
+    stack: ["C++20 / JUCE", "DSP Measurement", "MCP"],
+    href: "https://github.com/Hikari-Tsai/plugin-analyzer",
+  },
+  {
+    index: "09",
     name: "HT-76",
     type: "FET COMPRESSOR · AUDIO PLUG-IN",
     description:
@@ -40,16 +85,16 @@ const projects = [
     href: "https://github.com/Hikari-Tsai/HT-76",
   },
   {
-    index: "05",
+    index: "10",
     name: "HT-1B",
     type: "PHYSICS AI · AUDIO MODELING",
     description:
-      "研究 CL 1B 縮減電路求解與 PhysicsNeMo 參數辨識，另實作 S4／S6 + Temporal FiLM 神經音訊訓練流程。電路 PINN 與資料驅動模型分開驗證，尚不宣稱整機復刻或即時外掛效能。",
+      "研究 CL 1B 縮減電路求解與 PhysicsNeMo 參數辨識，並以公開 CL-1B 資料集訓練 S4／S6 + Temporal FiLM 神經音訊模型。單一 seed、自訂切分下 S6 較佳；加入電路 PINN 後對未見設定泛化不足，尚不宣稱整機復刻或即時外掛效能。",
     stack: ["PhysicsNeMo", "PyTorch", "PINN / SSM"],
     href: "https://github.com/Hikari-Tsai/HT-1B",
   },
   {
-    index: "06",
+    index: "11",
     name: "music-detection",
     type: "MUSIC ANALYSIS · KEY & TEMPO",
     description:
@@ -58,7 +103,7 @@ const projects = [
     href: "https://github.com/Hikari-Tsai/music-detection",
   },
   {
-    index: "07",
+    index: "12",
     name: "JS_Inflator",
     type: "AUDIO DSP · CUSTOMIZED FORK",
     description:
@@ -67,16 +112,52 @@ const projects = [
     href: "https://github.com/Hikari-Tsai/JS_Inflator",
   },
   {
-    index: "08",
+    index: "13",
     name: "ai-interview",
     type: "RECALL · MULTILINGUAL KNOWLEDGE",
     description:
-      "將上游面試題庫整理成中、英、日文學習卡，保留原始來源與 AI 輔助解答，透過 GitHub Actions 增量更新。以 Astro／TypeScript 建立靜態網站，支援社群答案與待補內容管理。",
+      "將上游 Outcome School 面試題庫整理成中、英、日文學習卡，保留原始來源與 AI 輔助解答，透過 GitHub Actions 增量更新。AI 解答可能有誤，許多題目仍待補；以 Astro／TypeScript 建立靜態網站。",
     stack: ["Astro", "TypeScript", "Structured Outputs"],
     href: "https://github.com/Hikari-Tsai/ai-interview",
   },
   {
-    index: "09",
+    index: "14",
+    name: "software-salary",
+    type: "SALARY DATA · CAREER INSIGHT",
+    description:
+      "整理社群自填的台灣軟體工程師薪資問卷，依年資、職務與公司類型比較年薪分布，並提供公司排行與面試建議。資料匿名且未經查證，排行是本站自訂權重，不代表公司優劣。",
+    stack: ["React / TypeScript", "Python ETL", "Data Viz"],
+    href: "https://github.com/Hikari-Tsai/software-salary",
+  },
+  {
+    index: "15",
+    name: "ai-career",
+    type: "AI JOB RADAR · DAILY",
+    description:
+      "每天從各公司官方招募頁抓取台灣 AI／ML／LLM 職缺，以關鍵字規則加上選用的 LLM 分類排序。不繞過反爬蟲，無法抓取的公司只保留招募頁連結；分數僅供篩選參考。",
+    stack: ["Python", "LLM Classification", "GitHub Pages"],
+    href: "https://github.com/Hikari-Tsai/ai-career",
+  },
+  {
+    index: "16",
+    name: "ai-werewolf",
+    type: "LLM PARTY GAME",
+    description:
+      "反向圖靈測試派對遊戲：真人與 AI 玩家在同一聊天室對話，每輪投票放逐疑似 AI 的人。以 FastAPI／WebSocket 本機架設，需自備 Claude 或 OpenAI API 金鑰，每房設有花費上限。",
+    stack: ["FastAPI", "WebSocket", "LLM Agents"],
+    href: "https://github.com/Hikari-Tsai/ai-werewolf",
+  },
+  {
+    index: "17",
+    name: "qlib-tw",
+    type: "QUANT RESEARCH · EXPERIMENT",
+    description:
+      "以 Microsoft Qlib（Alpha158）與 LightGBM 每日排序台股成交量前 100 檔在多個週期的相對表現，並追蹤樣本外結果。排序能力偏弱，績效未計手續費；僅供研究，非投資建議。",
+    stack: ["Qlib", "LightGBM", "GitHub Actions"],
+    href: "https://github.com/Hikari-Tsai/qlib-tw",
+  },
+  {
+    index: "18",
     name: "auto-mr",
     type: "DEVELOPER AUTOMATION",
     description:
@@ -85,7 +166,7 @@ const projects = [
     href: "https://github.com/Hikari-Tsai/auto-mr",
   },
   {
-    index: "10",
+    index: "19",
     name: "web-pinn",
     type: "PRIVATE PHYSICS AI",
     description:
@@ -94,7 +175,7 @@ const projects = [
     visibility: "PRIVATE WORK",
   },
   {
-    index: "11",
+    index: "20",
     name: "rag",
     type: "PRIVATE KNOWLEDGE AI",
     description:
@@ -103,7 +184,7 @@ const projects = [
     visibility: "PRIVATE REPO",
   },
   {
-    index: "12",
+    index: "21",
     name: "dc-manager",
     type: "AI × DISCORD",
     description:
@@ -112,7 +193,7 @@ const projects = [
     href: "https://github.com/Hikari-Tsai/dc-manager",
   },
   {
-    index: "13",
+    index: "22",
     name: "twitch-bot",
     type: "CREATOR AI",
     description:
@@ -121,7 +202,7 @@ const projects = [
     href: "https://github.com/Hikari-Tsai/twitch-bot",
   },
   {
-    index: "14",
+    index: "23",
     name: "opencart-newebpay",
     type: "COMMERCE",
     description:
@@ -133,16 +214,18 @@ const projects = [
 
 const skills = [
   ["AUDIO & DSP", "C++ 音訊處理、FET 壓縮器整合、oversampling、立體聲分析、電平計量與回歸測試"],
-  ["MUSIC ANALYSIS", "人聲分離、旋律轉譜、即時 F0、BPM／調性分析、Tempo + Vocal MIDI、ONNX"],
+  ["MUSIC ANALYSIS", "人聲分離、旋律轉譜、即時 F0、BPM／調性分析、歌詞對時、Tempo + Vocal MIDI、ONNX"],
   ["MUSIC & VOICE AI", "符號音樂生成、可編輯多軌音樂、SVS 歌聲合成、模型訓練與音樂製作流程"],
   ["PHYSICS & RESEARCH", "PhysicsNeMo、PINN、電路參數辨識、MCP、模型驗證與可追溯研究流程"],
-  ["AUDIO PLUG-INS", "JUCE、VSTGUI、VST3／AU／AAX 整合、CMake、跨平台封裝與簽署驗證"],
+  ["AUDIO PLUG-INS", "JUCE、VSTGUI、VST3／AU／AAX 整合、CMake、跨平台封裝、簽署驗證與外掛量測"],
   ["DAW WORKFLOWS", "Pro Tools PTSL、stem 辨識與命名、假立體聲偵測、mono 轉換與 tempo map 匯入"],
   ["DESKTOP & INFERENCE", "Flutter／Dart、C++ FFI、Python 引擎、ONNX Runtime、本機模型管理與桌面應用封裝"],
-  ["NEURAL AUDIO", "PyTorch、S4／S6 狀態空間模型、Temporal FiLM、有狀態音訊分段與訓練流程實作"],
+  ["BROWSER INFERENCE", "ONNX 模型轉換與一致性校驗、WebGPU／WASM、Hugging Face Spaces 與模型卡授權標示"],
+  ["NEURAL AUDIO", "PyTorch、S4／S6 狀態空間模型、Temporal FiLM、分離模型微調與音訊訓練流程"],
   ["KNOWLEDGE SYSTEMS", "RAG、Agent 工作流程、結構化輸出、來源追溯、多語系知識內容與增量更新"],
-  ["WEB & AUTOMATION", "TypeScript、JavaScript、Python、FastAPI、Web Worker、GitHub Actions 與 PR 自動化"],
-  ["CREATOR SYSTEMS", "獨立音樂創作、藝人／VTuber 合作、Discord / Twitch Bot、社群互動工具"],
+  ["DATA PRODUCTS", "排程爬蟲、GitHub Actions 每日更新、排行與薪資資料整理、靜態資料網站"],
+  ["WEB & AUTOMATION", "TypeScript、JavaScript、Python、FastAPI、WebSocket、Web Worker 與 PR 自動化"],
+  ["CREATOR SYSTEMS", "獨立音樂創作、藝人／VTuber 合作、Discord / Twitch Bot、直播互動與 OBS 疊加"],
   ["COMMERCE", "OpenCart 模組、藍新金流串接、購物車與後台營運流程"],
   ["AIoT", "智慧音箱、嬰兒哭聲辨識、聲音事件與裝置動作整合"],
 ];
@@ -163,8 +246,14 @@ const experience = [
   {
     code: "LIVE_PITCH",
     title: "Karaoke Battle 演唱分析",
-    description: "以 Flutter／Dart 與 C++ FFI 整合人聲分離、旋律轉譜及即時音高追蹤。開發演唱評分、移調、音符修正與回放功能，處理本機模型下載、校驗與跨平台封裝。",
-    tags: ["C++ / FFI", "Pitch Tracking", "Source Separation"],
+    description: "以 Flutter／Dart 與 C++ FFI 整合人聲分離、旋律轉譜及即時音高追蹤。開發演唱評分、移調、音符修正、歌詞對時與合唱模式，並加入 OBS 歌單與直播應援；處理本機模型下載、校驗與跨平台封裝。",
+    tags: ["C++ / FFI", "Pitch Tracking", "Lyrics Alignment"],
+  },
+  {
+    code: "BROWSER_AI",
+    title: "瀏覽器音樂 AI 與模型發佈",
+    description: "將 Beat This!、S-KEY、GAME、UVR 等上游模型轉成 ONNX 並做一致性校驗，在 Hugging Face 發佈附出處與授權的模型卡及 12 個瀏覽器 Space。另微調 Roformer 去人聲模型，僅以 16 首留出歌曲評測。",
+    tags: ["ONNX Conversion", "Hugging Face", "WebGPU / WASM"],
   },
   {
     code: "MUSIC_ANALYSIS",
@@ -175,14 +264,20 @@ const experience = [
   {
     code: "AUDIO_DSP",
     title: "音訊 DSP 與外掛整合",
-    description: "在 JS Inflator 開源核心上進行 AAX 適配與電平表同步修復；另以 JUCE 與 fetcomp-dsp 開發 HT-76 的 Rack／Dynamic 介面、參數自動化與計量。維護跨平台封裝、簽署驗證及音訊回歸測試。",
-    tags: ["C++ / JUCE", "AAX Integration", "Audio Regression"],
+    description: "在 JS Inflator 開源核心上進行 AAX 適配與電平表同步修復；另以 JUCE 與 fetcomp-dsp 開發 HT-76 的 Rack／Dynamic 介面、參數自動化與計量，並開發 plugin-analyzer 量測外掛頻響、失真與 aliasing。",
+    tags: ["C++ / JUCE", "AAX Integration", "Plug-in Measurement"],
   },
   {
     code: "PHY_AI",
     title: "HT-1B 電路與神經音訊建模",
-    description: "以 PhysicsNeMo 研究縮減電路的參數辨識與直接求解，另實作 S4／S6 + Temporal FiLM 的監督式音訊訓練流程。分開處理物理殘差與資料誤差，不將神經模型等同於 PINN，也不把訓練誤差當成實機還原度。",
+    description: "以 PhysicsNeMo 研究縮減電路的參數辨識與直接求解，另以公開 CL-1B 資料集訓練 S4／S6 + Temporal FiLM 模型並在完整測試切分評估。分開處理物理殘差與資料誤差，不將神經模型等同於 PINN，也不把訓練誤差當成實機還原度。",
     tags: ["PINN / Circuit Solver", "S4 / S6", "Temporal FiLM"],
+  },
+  {
+    code: "DATA_SITES",
+    title: "每日更新的資料網站",
+    description: "以 Python 與 GitHub Actions 排程更新 KTV 排行、AI 職缺、薪資問卷與台股排序實驗，輸出靜態網站。標明資料來源、估計值與限制；不繞過反爬蟲，金融頁面僅供研究。",
+    tags: ["Scheduled Scrapers", "GitHub Actions", "Static Data Sites"],
   },
   {
     code: "KNOWLEDGE",
@@ -281,7 +376,7 @@ export default function Home() {
         <div className="hero-bottom">
           <p>
             我是 Hikari，獨立音樂人與資深生成式 AI 研發工程師。
-            開發本機音樂 AI、Pro Tools 工具與 DSP 外掛，也以 PhysicsNeMo、MCP 與研究 Skills 建立可驗證的物理研究流程。
+            開發本機與瀏覽器音樂 AI、Pro Tools 工具與 DSP 外掛，也以 PhysicsNeMo、MCP 與研究 Skills 建立可驗證的物理研究流程。
           </p>
           <div className="hero-actions">
             <a className="button primary" href="#work">探索作品 <b>↘</b></a>
@@ -363,7 +458,7 @@ export default function Home() {
       <section className="work shell" id="work">
         <div className="section-head">
           <div className="section-label"><span>05</span> SELECTED WORK</div>
-          <p>近期桌面工具、Physics AI 與持續維護的工程專案。</p>
+          <p>桌面與瀏覽器音樂 AI、Physics AI、每日資料網站與持續維護的工程專案。</p>
         </div>
         <div className="project-list">
           {projects.map((project) => {
@@ -416,6 +511,7 @@ export default function Home() {
         <div className="contact-links">
           <a className="button primary" href="https://www.linkedin.com/in/hikari-tsai/" target="_blank" rel="noreferrer">在 LinkedIn 聯絡我 <b>↗</b></a>
           <a className="button dark" href="https://github.com/Hikari-Tsai" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a className="button dark" href="https://huggingface.co/aaatmy" target="_blank" rel="noreferrer">Hugging Face ↗</a>
           <a className="button" href="https://hikari-tsai.github.io/homepage/" target="_blank" rel="noreferrer">音樂作品 ↗</a>
         </div>
       </section>

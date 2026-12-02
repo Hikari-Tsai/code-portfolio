@@ -1,6 +1,33 @@
 # 作品集內容核對紀錄
 
-最近核對日期：2026-11-02（Asia/Taipei）。依 GitHub README、提交紀錄與使用者提供的經歷更新網站文字，不代表重新執行過各專案的產品測試。
+最近核對日期：2026-12-02（Asia/Taipei）。依 GitHub README、Hugging Face 模型卡／Space 說明、提交紀錄與使用者提供的經歷更新網站文字，不代表重新執行過各專案的產品測試。
+
+## 2026-12-02 更新
+
+爬取 GitHub（Hikari-Tsai）與 Hugging Face（[aaatmy](https://huggingface.co/aaatmy)）後更新。作品由 14 項增為 23 項，新增 HF Spaces、ktv-charts、duet-arranger、Semitone、plugin-analyzer、software-salary、ai-career、ai-werewolf、qlib-tw；更新 karaoke-battle、TrackMate、HT-1B、ai-interview 描述，新增「瀏覽器音樂 AI 與模型發佈」「每日更新的資料網站」兩項經驗，技能補上 BROWSER INFERENCE 與 DATA PRODUCTS，聯絡區加上 Hugging Face 連結。未引用任何 README 內的準確率、AUC、SDR、ESR、Rank IC 或樣本數。
+
+| 公開來源（固定版本） | 採用內容與邊界 |
+| --- | --- |
+| [GitHub 個人介紹](https://github.com/Hikari-Tsai/Hikari-Tsai/blob/24216f1d5f08c9c65853876020719bcfd6e2a7be/README.md) | Featured Work 新增 Semitone、ktv-charts、software-salary 與 HF Spaces 連結，作為本次選件依據。 |
+| [Hugging Face aaatmy](https://huggingface.co/aaatmy)（2026-12-02 API 快照：12 Spaces、16 Models） | Spaces 均為靜態頁、瀏覽器內推論。多數模型是上游 ONNX 轉換或原樣鏡像（Beat This!、S-KEY、GAME、UVR MDX-Net、SwiftF0、Whisper、Qwen3-Embedding、PE-AV），不寫成自行訓練。GAME 與 Essentia 為 CC BY-NC-SA 4.0。自行訓練／微調的僅 roformer-instrumental-ft（16 首留出歌曲）、cl1b-s6-tfilm（單一設備）與 duet-arranger，經驗卡只提 Roformer 並註明評測範圍。music-detection-enhanced 是鏡像而非訓練成果。backing-align、vocal-range-test 不使用 ML 模型。 |
+| [karaoke-battle v2.0.0](https://github.com/Hikari-Tsai/karaoke-battle/blob/6dabc190dad12957e3812c75acbed1a7dfe3cbae/README.md) | 新增 Whisper large-v3 歌詞對時、合唱模式、伴奏對齊、OBS 歌單與直播應援。README 明示對戰按鈕仍未開放，網頁標註「對戰功能尚未開放」。評分不辨識歌詞。 |
+| [TrackMate v0.99.11](https://github.com/Hikari-Tsai/TrackMate/blob/30a5e1b35ea8d372350ab5f06141492839084d83/README.md) | 新增試聽與資料夾選項；補上 Qwen3-Embedding、PE-AV、Beat This! 上游出處。Windows 仍僅 CI 建置；不引用 README 首段準確率。 |
+| [HT-1B](https://github.com/Hikari-Tsai/HT-1B/blob/add77f5e250b90c4b96e6a750448f2e128c2d00d/README.md)、[S6 研究摘要](https://github.com/Hikari-Tsai/HT-1B/blob/add77f5e250b90c4b96e6a750448f2e128c2d00d/s6/RESEARCH_SUMMARY.md) | S6 在自訂切分、單一 seed 下優於 S4；S6 + PINN 對未見 Threshold 設定泛化較差。資料集為 Riccardo Simionato 的 CL-1B（CC BY-SA 4.0）。不宣稱權重釋出、整機復刻或即時外掛效能。 |
+| [ai-interview](https://github.com/Hikari-Tsai/ai-interview/blob/240a78ab94146f6d44b2ba740b5888a0c94b716d/README.md) | 題庫上游為 Outcome School（Apache-2.0）；補上「AI 解答可能有誤、許多題仍待補」。 |
+| [ktv-charts](https://github.com/Hikari-Tsai/ktv-charts/blob/62ac8fdab4f57a24ede2bec98404e338fdc02bae/README.md) | 抓取公開排行頁；BPM、標籤、音域為 30 秒試聽的模型估計；與各 KTV、KKBOX、Spotify 等平台無關。 |
+| [duet-arranger](https://github.com/Hikari-Tsai/duet-arranger/blob/48455662f8136d31923f86e179bbc1d5c2bda5ba/README.md) | 自行訓練的 GBT + 動態規劃；只用歌詞與時間、不看音高；與原唱分配一致度有限；訓練資料不公開。 |
+| [Semitone](https://github.com/Hikari-Tsai/Semitone/blob/e6a44e7c84d5e9b60051f1caf5a317f56ca6e0b5/README.md) | 非官方實作，理論屬 LΛMPLIGHT；MIT 只涵蓋程式碼，商業使用需先聯繫原作者。 |
+| [plugin-analyzer](https://github.com/Hikari-Tsai/plugin-analyzer/blob/85798b178b49bcc2eaa7bfd22f5c14316d07c96a/README.md) | 依公開文獻方法撰寫（clean-room 為 README 自述，未另行查證）；二進位含 JUCE（AGPLv3），AAX 未簽署，部分量測為近似值。 |
+| [software-salary](https://github.com/Hikari-Tsai/software-salary/blob/5d51d5edd1cf35737eb9fd782a0fc77b3461b522/README.md) | 社群自填、匿名、未經查證；公司排行為自訂權重。README 內樣本數 753／761 前後不一，網頁不寫樣本數。 |
+| [ai-career](https://github.com/Hikari-Tsai/ai-career/blob/e073e42b34a66071190c4e9273aa540f8484b6ee/README.md) | 只抓官方招募頁，不繞過反爬蟲；無法抓取者僅列連結；LLM 分類為選用。 |
+| [ai-werewolf](https://github.com/Hikari-Tsai/ai-werewolf/blob/07a054459c22a9c75c251ba94f89499297785352/README.md) | 本機架設、需自備 API 金鑰、每房有花費上限；無公開託管服務。 |
+| [qlib-tw](https://github.com/Hikari-Tsai/qlib-tw/blob/d07039f7c93b985fcebf0b4ad13fbec1dbd9ddd4/README.md) | 排序能力偏弱、績效未計手續費；網頁保留「僅供研究，非投資建議」，不呈現回測報酬。 |
+
+### 未納入
+
+- warranty-form（群彩保固表單）、megaforce（強力錄音室官網）屬客戶網站，未取得授權前不放入作品集。
+- mitake-sms-tool 為私有 repo；megaforce-blog-redirect、Hikari-Tsai.github.io 等為轉址頁。
+- music-detection、auto-mr 自上次核對後無功能變動，維持原文。
 
 ## 2026-11-02 更新
 
