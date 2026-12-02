@@ -37,11 +37,13 @@ The generated site is written to `out/`.
 
 ## Deployment
 
-Pushes to `main` trigger `.github/workflows/deploy-pages.yml`. The workflow builds the static site and deploys it to GitHub Pages.
+Pushes to `main` trigger `.github/workflows/verify.yml` (lint, tests, typecheck) and `.github/workflows/deploy-pages.yml`, which builds the static site and deploys it to GitHub Pages.
 
 ## Content
 
-Portfolio content is maintained in `app/page.tsx`, global styling in `app/globals.css`, and metadata in `app/layout.tsx`.
+Portfolio data (projects with their GitHub, live-site, release and Hugging Face links, experience, skills) lives in `app/content.ts`. Page layout is in `app/page.tsx`, the filterable project list in `app/project-explorer.tsx`, global styling in `app/globals.css`, and metadata in `app/layout.tsx`. Every source used for the copy is logged in `docs/content-sources.md`.
+
+Pushes go directly to `main`; there is no staging branch.
 
 ## PR-Agent review
 

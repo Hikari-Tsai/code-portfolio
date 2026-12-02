@@ -2,6 +2,14 @@
 
 最近核對日期：2026-12-02（Asia/Taipei）。依 GitHub README、Hugging Face 模型卡／Space 說明、提交紀錄與使用者提供的經歷更新網站文字，不代表重新執行過各專案的產品測試。
 
+## 2026-12-02 前端改版與連結
+
+- 作品資料移到 `app/content.ts`，每項作品列出所有公開連結：GitHub、GitHub Pages 網站、最新 Release 下載、相關 HF Space 與 HF 模型。私有作品維持無連結。所有連結於 2026-12-02 以 HTTP 檢查皆回應 200。
+- 經歷卡片附上所提作品的連結（含 Roformer 微調模型、opencart-tcat）。
+- 作品區提前到第 03 段，新增分類篩選（音樂 AI／音訊 DSP／Physics AI／資料網站／AI 應用／工具），預設顯示全部。
+- 導覽列改為 sticky 並加入「經歷」，新增「跳到作品」略過連結。
+- HF 模型連結只連到模型頁，不改變先前「多數為上游轉換或鏡像」的說明。
+
 ## 2026-12-02 更新
 
 爬取 GitHub（Hikari-Tsai）與 Hugging Face（[aaatmy](https://huggingface.co/aaatmy)）後更新。作品由 14 項增為 23 項，新增 HF Spaces、ktv-charts、duet-arranger、Semitone、plugin-analyzer、software-salary、ai-career、ai-werewolf、qlib-tw；更新 karaoke-battle、TrackMate、HT-1B、ai-interview 描述，新增「瀏覽器音樂 AI 與模型發佈」「每日更新的資料網站」兩項經驗，技能補上 BROWSER INFERENCE 與 DATA PRODUCTS，聯絡區加上 Hugging Face 連結。未引用任何 README 內的準確率、AUC、SDR、ESR、Rank IC 或樣本數。

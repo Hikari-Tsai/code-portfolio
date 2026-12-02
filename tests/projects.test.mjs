@@ -4,12 +4,14 @@ import test from "node:test";
 
 const html = readFileSync(new URL("../out/index.html", import.meta.url), "utf8");
 const work = html.match(/<section[^>]*id="work"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+const cards = [...work.matchAll(/<article\b[^>]*class="project[^"]*"[^>]*>([\s\S]*?)<\/article>/g)].map(match => match[1]);
+const projectCard = (href) => cards.find(card => card.includes(`href="${href}"`)) ?? "";
 
 test("offers the current music analysis, plug-in and automation repositories", () => {
   for (const repo of ["TrackMate", "karaoke-battle", "HT-76", "HT-1B", "ai-interview", "music-detection", "JS_Inflator", "auto-mr", "ktv-charts", "duet-arranger", "Semitone", "plugin-analyzer", "software-salary", "ai-career", "ai-werewolf", "qlib-tw"]) {
     assert.ok(work.includes(`href="https://github.com/Hikari-Tsai/${repo}"`), `${repo} needs a working project destination`);
   }
-  const plugin = work.match(/<a\b[^>]*href="https:\/\/github.com\/Hikari-Tsai\/JS_Inflator"[^>]*>([\s\S]*?)<\/a>/)?.[1] ?? "";
+  const plugin = projectCard("https://github.com/Hikari-Tsai/JS_Inflator");
   assert.ok(plugin.includes("開源"), "Do not present the upstream audio core as an original implementation");
   assert.ok(plugin.includes("PACE") && plugin.includes("未實測") && plugin.includes("Pro Tools"), "Distinguish signing verification from host compatibility testing");
 });
@@ -36,7 +38,6 @@ test("experience numbers continue correctly after the ninth card", () => {
   assert.equal(new Set(labels).size, labels.length);
 });
 
-const projectCard = (href) => work.match(new RegExp(`<a\\b[^>]*href="${href.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"[^>]*>([\\s\\S]*?)<\/a>`))?.[1] ?? "";
 
 test("links the Hugging Face Spaces and credits upstream models with licence limits", () => {
   const spaces = projectCard("https://huggingface.co/aaatmy");
@@ -57,4 +58,44 @@ test("does not showcase client deliverables without permission", () => {
   for (const repo of ["warranty-form", "megaforce", "mitake-sms-tool"]) {
     assert.ok(!work.includes(`Hikari-Tsai/${repo}"`), `${repo} is client or private work`);
   }
+});
+
+test("links every public project to its GitHub, live site and Hugging Face pages", () => {
+  const expected = {
+    "karaoke-battle": ["https://hikari-tsai.github.io/karaoke-battle/", "https://huggingface.co/spaces/aaatmy/lyrics-aligner", "/releases/latest"],
+    "TrackMate": ["https://huggingface.co/spaces/aaatmy/pe-av-instrument-recognition", "/releases/latest"],
+    "music-detection": ["https://hikari-tsai.github.io/music-detection/", "https://huggingface.co/spaces/aaatmy/bpm-detector", "https://huggingface.co/spaces/aaatmy/key-detector", "https://huggingface.co/spaces/aaatmy/pitch-to-midi"],
+    "ktv-charts": ["https://hikari-tsai.github.io/ktv-charts/", "https://huggingface.co/spaces/aaatmy/essentia-music-tagger"],
+    "duet-arranger": ["https://hikari-tsai.github.io/duet-arranger/", "https://huggingface.co/spaces/aaatmy/duet-arranger", "https://huggingface.co/aaatmy/duet-arranger"],
+    "HT-1B": ["https://hikari-tsai.github.io/HT-1B/", "https://huggingface.co/aaatmy/cl1b-s6-tfilm-onnx"],
+    "Semitone": ["https://hikari-tsai.github.io/Semitone/"],
+    "ai-interview": ["https://hikari-tsai.github.io/ai-interview/"],
+  };
+  for (const [repo, hrefs] of Object.entries(expected)) {
+    const card = projectCard(`https://github.com/Hikari-Tsai/${repo}`);
+    assert.ok(card, `${repo} card missing`);
+    for (const href of hrefs) assert.ok(card.includes(href), `${repo} should link ${href}`);
+  }
+});
+
+test("every public project card exposes its links as separate anchors, private ones none", () => {
+  assert.ok(cards.length >= 20);
+  for (const card of cards) {
+    const anchors = (card.match(/<a\b/g) ?? []).length;
+    if (card.includes("private-badge")) assert.equal(anchors, 0);
+    else assert.ok(anchors >= 2, "title link plus at least one link chip");
+  }
+});
+
+test("experience cards link the projects they mention", () => {
+  const experienceSection = html.match(/<section[^>]*id="experience"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+  for (const href of ["https://github.com/Hikari-Tsai/TrackMate", "https://github.com/Hikari-Tsai/karaoke-battle", "https://github.com/Hikari-Tsai/HT-1B", "https://github.com/Hikari-Tsai/plugin-analyzer", "https://huggingface.co/aaatmy/roformer-instrumental-ft", "https://github.com/Hikari-Tsai/auto-mr"]) {
+    assert.ok(experienceSection.includes(`href="${href}"`), `experience should link ${href}`);
+  }
+});
+
+test("project filters render with every project visible by default", () => {
+  assert.match(work, /role="group" aria-label="依類別篩選作品"/);
+  assert.match(work, /<button[^>]*aria-pressed="true"[^>]*>全部/);
+  assert.doesNotMatch(work, /<article\b[^>]*class="project[^"]*"[^>]*hidden/);
 });
