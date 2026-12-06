@@ -2,6 +2,21 @@
 
 最近核對日期：2026-12-02（Asia/Taipei）。依 GitHub README、Hugging Face 模型卡／Space 說明、提交紀錄與使用者提供的經歷更新網站文字，不代表重新執行過各專案的產品測試。
 
+## 2026-12-06 精選作品截圖
+
+作品區新增 6 張精選卡片（karaoke-battle、TrackMate、HT-76、music-detection、ktv-charts、Semitone），其餘作品留在可篩選的「更多作品」列表。圖片位於 `public/featured/`，轉為 1200px 寬 WebP 並延遲載入，共約 210KB。
+
+| 圖片 | 來源 |
+| --- | --- |
+| karaoke-battle.webp | karaoke-battle README 的 `docs/media/sing.gif`，取第 5.4 秒影格（示範歌曲為 Josh Woodward〈Swansong〉，CC BY） |
+| trackmate.webp | TrackMate README 的 `docs/images/track_list.png` |
+| ht-76.webp | HT-76 README 的 `docs/images/rack.png`（Rev D 黑色 Rack） |
+| music-detection.webp | 2026-12-06 截取 https://hikari-tsai.github.io/music-detection/ 首頁 |
+| ktv-charts.webp | 2026-12-06 截取 https://hikari-tsai.github.io/ktv-charts/ 首頁（當日排行資料） |
+| semitone.webp | 2026-12-06 截取 https://hikari-tsai.github.io/Semitone/ 首頁 |
+
+HF Space 頁面截圖只有空白上傳表單，無法呈現功能，因此 Hugging Face Spaces 不列為精選，維持在列表中以連結呈現。桌面 App 與外掛只用 README 中已公開的畫面，不另行製作示意圖。
+
 ## 2026-12-02 前端改版與連結
 
 - 作品資料移到 `app/content.ts`，每項作品列出所有公開連結：GitHub、GitHub Pages 網站、最新 Release 下載、相關 HF Space 與 HF 模型。私有作品維持無連結。所有連結於 2026-12-02 以 HTTP 檢查皆回應 200。

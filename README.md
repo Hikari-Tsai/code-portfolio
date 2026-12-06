@@ -41,7 +41,7 @@ Pushes to `main` trigger `.github/workflows/verify.yml` (lint, tests, typecheck)
 
 ## Content
 
-Portfolio data (projects with their GitHub, live-site, release and Hugging Face links, experience, skills) lives in `app/content.ts`. Page layout is in `app/page.tsx`, the filterable project list in `app/project-explorer.tsx`, global styling in `app/globals.css`, and metadata in `app/layout.tsx`. Every source used for the copy is logged in `docs/content-sources.md`.
+Portfolio data (projects with their GitHub, live-site, release and Hugging Face links, experience, skills) lives in `app/content.ts`. Page layout is in `app/page.tsx`, the featured cards and filterable project list in `app/project-explorer.tsx` (a project with a `featured` image in `app/content.ts` becomes a featured card; screenshots live in `public/featured/`), global styling in `app/globals.css`, and metadata in `app/layout.tsx`. Every source used for the copy is logged in `docs/content-sources.md`.
 
 Pushes go directly to `main`; there is no staging branch.
 

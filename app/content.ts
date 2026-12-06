@@ -12,6 +12,7 @@ export type Project = {
   stack: string[];
   links: ProjectLink[];
   visibility?: string;
+  featured?: { image: string; alt: string; fit?: "contain" };
 };
 
 export const categories: { id: Category | "all"; label: string }[] = [
@@ -52,6 +53,7 @@ export const projects: Project[] = [
     description:
       "以 Flutter 與 C++ 原生引擎在本機完成人聲分離、旋律轉譜、即時音高與演唱評分。2.0 加入 Whisper 歌詞對時、合唱模式、伴奏對齊、OBS 歌單與直播應援；對戰功能尚未開放。使用上游預訓練模型，GAME 權重受非商業授權限制。",
     stack: ["Flutter / Dart", "C++ / FFI", "ONNX Runtime"],
+    featured: { image: "featured/karaoke-battle.webp", alt: "Karaoke Battle 演唱畫面：捲動音符、即時音高曲線、判定文字與歌詞字幕" },
     links: [
       github("karaoke-battle"),
       site("karaoke-battle"),
@@ -67,6 +69,7 @@ export const projects: Project[] = [
     description:
       "結合檔名規則與本機 ONNX 模型（上游 Qwen3-Embedding、Meta PE-AV、Beat This!）辨識 stems，整理軌名、分類與顏色，偵測假立體聲及 BPM。可先試聽再透過 Avid PTSL 匯入 Pro Tools 並核對；Windows 僅有 CI 建置，仍待實機驗證。",
     stack: ["Flutter", "Python / ONNX", "Pro Tools PTSL"],
+    featured: { image: "featured/trackmate.webp", alt: "TrackMate 音軌列表：原始檔名、建議軌名、分類、顏色、信心度與 mono 選項" },
     links: [github("TrackMate"), release("TrackMate"), space("pe-av-instrument-recognition", "樂器辨識 Space")],
   },
   {
@@ -93,6 +96,7 @@ export const projects: Project[] = [
     description:
       "每日彙整台灣與日本 KTV、KKBOX 及 VTuber 翻唱排行，補上試聽、ISRC 出版資訊、BPM、曲風標籤與副歌音域。BPM 與標籤為模型對 30 秒試聽的估計；與各平台無關，Essentia、GAME 權重限非商業使用。",
     stack: ["Python", "GitHub Actions", "ONNX"],
+    featured: { image: "featured/ktv-charts.webp", alt: "KTV 點歌排行榜網站：好樂迪國語點播排行，含 BPM、副歌音域與試聽連結" },
     links: [github("ktv-charts"), site("ktv-charts"), space("essentia-music-tagger", "曲風標籤 Space")],
   },
   {
@@ -111,6 +115,7 @@ export const projects: Project[] = [
     description:
       "依 LΛMPLIGHT 的 Shasavistic 樂理產生和弦進行，可用純律、41edo 或 12edo 試聽，匯出含 pitch bend 的 MIDI，並說明 12 平均律樂器的彈法。非官方實作，理論歸原作者，商業使用需先聯繫原作者。",
     stack: ["JavaScript", "Tone.js", "MIDI"],
+    featured: { image: "featured/semitone.webp", alt: "Semitone 網站：和弦進行參數設定與 Shasavistic 進行圖" },
     links: [github("Semitone"), site("Semitone")],
   },
   {
@@ -129,6 +134,7 @@ export const projects: Project[] = [
     description:
       "基於 JUCE 與開源 fetcomp-dsp 核心開發 1176 風格壓縮器，提供 Rack／Dynamic 介面、電平計量與參數自動化。Rev H 為未經實機校準的實驗模型，AAX 發行與宿主驗證仍有限制。",
     stack: ["C++ / JUCE", "FET DSP", "VST3 / AU / AAX"],
+    featured: { image: "featured/ht-76.webp", alt: "HT-76 Rev D 黑色機架介面：輸入輸出旋鈕、Attack／Release、Ratio 按鈕與 VU 表", fit: "contain" },
     links: [github("HT-76"), release("HT-76")],
   },
   {
@@ -152,6 +158,7 @@ export const projects: Project[] = [
     description:
       "整合 Beat This!、S-KEY 與 GAME，分析 BPM、拍號、調性與歌聲音高，支援片段試聽及 Tempo + Lead Vocal MIDI 匯出。瀏覽器模式音訊不上傳；GAME 權重限非商業使用。",
     stack: ["ONNX", "WebGPU / WASM", "Vocal MIDI"],
+    featured: { image: "featured/music-detection.webp", alt: "Key & Tempo 網站首頁：音訊上傳區與 BPM、拍號、調性分析結果面板" },
     links: [
       github("music-detection"),
       site("music-detection"),

@@ -88,7 +88,7 @@ export default function Home() {
           <div className="section-label"><span>03</span> SELECTED WORK</div>
           <p>桌面與瀏覽器音樂 AI、Physics AI、每日資料網站與持續維護的工程專案。有公開的 GitHub、網站或 Hugging Face 都附上連結。</p>
         </div>
-        <ProjectExplorer projects={projects} />
+        <ProjectExplorer projects={projects} basePath={assetBasePath} />
         <div className="all-projects">
           <a href="https://github.com/Hikari-Tsai?tab=repositories" target="_blank" rel="noreferrer">ALL GITHUB REPOSITORIES <span>→</span></a>
           <a href="https://huggingface.co/aaatmy" target="_blank" rel="noreferrer">HUGGING FACE · AAATMY <span>→</span></a>

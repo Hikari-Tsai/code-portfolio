@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 
 const html = readFileSync(new URL("../out/index.html", import.meta.url), "utf8");
 const work = html.match(/<section[^>]*id="work"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
-const cards = [...work.matchAll(/<article\b[^>]*class="project[^"]*"[^>]*>([\s\S]*?)<\/article>/g)].map(match => match[1]);
+const cards = [...work.matchAll(/<article\b[^>]*class="(?:project|feature-card)[^"]*"[^>]*>([\s\S]*?)<\/article>/g)].map(match => match[1]);
 const projectCard = (href) => cards.find(card => card.includes(`href="${href}"`)) ?? "";
 
 test("offers the current music analysis, plug-in and automation repositories", () => {
@@ -98,4 +98,17 @@ test("project filters render with every project visible by default", () => {
   assert.match(work, /role="group" aria-label="依類別篩選作品"/);
   assert.match(work, /<button[^>]*aria-pressed="true"[^>]*>全部/);
   assert.doesNotMatch(work, /<article\b[^>]*class="project[^"]*"[^>]*hidden/);
+});
+
+test("features six projects with lazy-loaded screenshots that exist in the export", () => {
+  const featured = [...work.matchAll(/<article\b[^>]*class="feature-card"[^>]*>([\s\S]*?)<\/article>/g)].map(match => match[1]);
+  assert.equal(featured.length, 6);
+  for (const card of featured) {
+    const img = card.match(/<img\b[^>]*>/)?.[0] ?? "";
+    assert.match(img, /loading="lazy"/);
+    assert.match(img, /alt="[^"]{8,}"/, "Screenshots need descriptive alt text");
+    const src = img.match(/src="\/code-portfolio\/(featured\/[^"]+\.webp)"/)?.[1];
+    assert.ok(src && existsSync(new URL(`../out/${src}`, import.meta.url)), `missing screenshot ${src}`);
+    assert.ok((card.match(/<a\b/g) ?? []).length >= 2);
+  }
 });

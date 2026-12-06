@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { categories, type Category, type Project, type ProjectLink } from "./content";
 
@@ -29,16 +30,46 @@ export function LinkChips({ links, owner }: { links: ProjectLink[]; owner: strin
   );
 }
 
-export default function ProjectExplorer({ projects }: { projects: Project[] }) {
+const featuredOrder = ["karaoke-battle", "TrackMate", "HT-76", "music-detection", "ktv-charts", "Semitone"];
+
+function FeatureCard({ project, basePath, index }: { project: Project; basePath: string; index: number }) {
+  const feature = project.featured!;
+  const primary = project.links[0];
+  return (
+    <article className="feature-card">
+      <figure className={`feature-media${feature.fit === "contain" ? " is-contain" : ""}`}>
+        <Image src={`${basePath}/${feature.image}`} alt={feature.alt} width={1200} height={750} loading="lazy" unoptimized />
+      </figure>
+      <div className="feature-body">
+        <div className="feature-meta"><span>{String(index + 1).padStart(2, "0")}</span><small>{project.type}</small></div>
+        <h3><a href={primary.href} target="_blank" rel="noreferrer">{project.name}</a></h3>
+        <p>{project.description}</p>
+        <LinkChips links={project.links} owner={project.name} />
+        <ul className="project-stack">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
+      </div>
+    </article>
+  );
+}
+
+export default function ProjectExplorer({ projects: allProjects, basePath }: { projects: Project[]; basePath: string }) {
   const [filter, setFilter] = useState<Category | "all">("all");
+  const featured = featuredOrder.map((name) => allProjects.find((p) => p.name === name && p.featured)).filter((p): p is Project => Boolean(p));
+  const projects = allProjects.filter((p) => !featured.includes(p));
   const count = (id: Category | "all") => (id === "all" ? projects.length : projects.filter((p) => p.category === id).length);
-  const shown = filter === "all" ? projects.length : count(filter);
+  const shown = count(filter);
 
   return (
     <>
+      <div className="feature-grid">
+        {featured.map((project, index) => <FeatureCard key={project.name} project={project} basePath={basePath} index={index} />)}
+      </div>
+      <div className="more-head">
+        <h3>更多作品</h3>
+        <p>其他公開專案與私有工作，可依類別篩選。</p>
+      </div>
       <div className="project-filters" role="group" aria-label="依類別篩選作品">
         {categories.map(({ id, label }) => (
-          <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>
+          <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} disabled={count(id) === 0}>
             {label}
             <small>{count(id)}</small>
           </button>
@@ -56,7 +87,7 @@ export default function ProjectExplorer({ projects }: { projects: Project[] }) {
               data-category={project.category}
               hidden={filter !== "all" && project.category !== filter}
             >
-              <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
+              <span className="project-index">{String(index + featured.length + 1).padStart(2, "0")}</span>
               <div className="project-title">
                 <small>{project.type}</small>
                 <h3>
