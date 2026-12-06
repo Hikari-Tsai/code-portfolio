@@ -34,7 +34,7 @@ const featuredOrder = [
   "karaoke-battle", "TrackMate",
   "HT-76", "plugin-analyzer",
   "music-detection", "ktv-charts", "duet-arranger",
-  "Semitone", "ai-interview", "software-salary",
+  "Semitone", "svs-video", "ai-interview", "software-salary",
 ];
 
 function FeatureCard({ project, basePath, index }: { project: Project; basePath: string; index: number }) {

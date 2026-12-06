@@ -2,6 +2,10 @@
 
 最近核對日期：2026-12-02（Asia/Taipei）。依 GitHub README、Hugging Face 模型卡／Space 說明、提交紀錄與使用者提供的經歷更新網站文字，不代表重新執行過各專案的產品測試。
 
+## 2026-12-06 新增 svs-video
+
+svs-video 於 2026-12-03 公開，晚於 12-02 的爬取，本次補進作品並列為精選（作品 24 項、精選 11 張）。描述依 [README @ 3931fa6](https://github.com/Hikari-Tsai/svs-video/blob/3931fa6eff5e405f9fe4af8684437f937da44080/README.md)：讀 .ustx 的音符、音高與曲速，輸出鋼琴捲簾、F0 唱法曲線與逐字歌詞影片，含分軌音量與 Hall 殘響，以 HyperFrames 與 FFmpeg 輸出 MP4，另有網頁介面。README 寫明只在 macOS + M1 Pro 測試，Windows／Linux 未驗證，卡片照實標註。它是 OpenUtau 的影片渲染工具，不是歌聲合成模型，因此不連到經歷中的「SVS 歌聲合成」卡片。無 GitHub Pages 與 Release，只連 GitHub。
+
 ## 2026-12-06 精選作品截圖
 
 作品區精選卡片共 10 張：karaoke-battle、TrackMate、HT-76、plugin-analyzer、music-detection、ktv-charts、duet-arranger、Semitone、ai-interview、software-salary（後 4 項於同日追加）。其餘作品留在可篩選的「更多作品」列表。圖片位於 `public/featured/`，轉為 1200px 寬 WebP 並延遲載入，共約 350KB。
@@ -17,6 +21,7 @@
 | ai-interview.webp | 2026-12-06 截取 https://hikari-tsai.github.io/ai-interview/ 首頁 |
 | software-salary.webp | 2026-12-06 截取 https://hikari-tsai.github.io/software-salary/ 首頁，等數字動畫結束後擷取（顯示網站當日資料） |
 | duet-arranger.webp | 2026-12-06 在 https://hikari-tsai.github.io/duet-arranger/ 按「範例」載入內建歌詞再按「分配」，以該結果畫面重新渲染截圖（首頁未操作時只有空白表單） |
+| svs-video.webp | [svs-video README](https://github.com/Hikari-Tsai/svs-video/blob/3931fa6eff5e405f9fe4af8684437f937da44080/README.md) 的 `assets/demo.gif`，取第 3 秒影格（720px 原尺寸，未放大；示範曲為專案自寫的原創曲） |
 | plugin-analyzer.webp | plugin-analyzer repo 的 `Resources/icon.png`（App 圖示）。目前沒有公開的介面截圖，有正式畫面後應替換 |
 
 HF Space 頁面截圖只有空白上傳表單，無法呈現功能，因此 Hugging Face Spaces 不列為精選，維持在列表中以連結呈現。桌面 App 與外掛只用 README 中已公開的畫面，不另行製作示意圖。

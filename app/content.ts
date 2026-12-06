@@ -120,6 +120,16 @@ export const projects: Project[] = [
     links: [github("Semitone"), site("Semitone")],
   },
   {
+    name: "svs-video",
+    type: "SINGING SYNTH · LYRIC VIDEO",
+    category: "music",
+    description:
+      "把 OpenUtau 專案（.ustx）與匯出的人聲自動做成鋼琴捲簾、唱法 F0 曲線與逐字卡拉 OK 歌詞影片，含分軌混音與人聲殘響，以 HyperFrames 與 FFmpeg 輸出橫式或直式 MP4，也提供網頁介面。目前只在 macOS 上測試。",
+    stack: ["Node.js", "HyperFrames / GSAP", "FFmpeg"],
+    featured: { image: "featured/svs-video.webp", alt: "svs-video 輸出畫面：鋼琴捲簾音符、發光的唱法曲線與逐字填色的日文歌詞" },
+    links: [github("svs-video")],
+  },
+  {
     name: "plugin-analyzer",
     type: "AUDIO PLUG-IN MEASUREMENT",
     category: "audio",
