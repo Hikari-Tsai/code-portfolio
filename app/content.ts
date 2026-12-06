@@ -12,7 +12,7 @@ export type Project = {
   stack: string[];
   links: ProjectLink[];
   visibility?: string;
-  featured?: { image: string; alt: string; fit?: "contain" | "icon"; wide?: boolean };
+  featured?: { image: string; alt: string; fit?: "contain" | "icon" };
 };
 
 export const categories: { id: Category | "all"; label: string }[] = [
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     description:
       "以 Flutter 與 C++ 原生引擎在本機完成人聲分離、旋律轉譜、即時音高與演唱評分。2.0 加入 Whisper 歌詞對時、合唱模式、伴奏對齊、OBS 歌單與直播應援；對戰功能尚未開放。使用上游預訓練模型，GAME 權重受非商業授權限制。",
     stack: ["Flutter / Dart", "C++ / FFI", "ONNX Runtime"],
-    featured: { image: "featured/karaoke-battle.webp", alt: "Karaoke Battle 演唱畫面：捲動音符、即時音高曲線、判定文字與歌詞字幕", wide: true },
+    featured: { image: "featured/karaoke-battle.webp", alt: "Karaoke Battle 演唱畫面：捲動音符、即時音高曲線、判定文字與歌詞字幕" },
     links: [
       github("karaoke-battle"),
       site("karaoke-battle"),
@@ -136,7 +136,7 @@ export const projects: Project[] = [
     description:
       "基於 JUCE 與開源 fetcomp-dsp 核心開發 1176 風格壓縮器，提供 Rack／Dynamic 介面、電平計量與參數自動化。Rev H 為未經實機校準的實驗模型，AAX 發行與宿主驗證仍有限制。",
     stack: ["C++ / JUCE", "FET DSP", "VST3 / AU / AAX"],
-    featured: { image: "featured/ht-76.webp", alt: "HT-76 Rev D 黑色機架介面：輸入輸出旋鈕、Attack／Release、Ratio 按鈕與 VU 表", fit: "contain", wide: true },
+    featured: { image: "featured/ht-76.webp", alt: "HT-76 Rev D 黑色機架介面：輸入輸出旋鈕、Attack／Release、Ratio 按鈕與 VU 表", fit: "contain" },
     links: [github("HT-76"), release("HT-76")],
   },
   {

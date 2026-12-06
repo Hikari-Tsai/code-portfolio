@@ -41,7 +41,7 @@ function FeatureCard({ project, basePath, index }: { project: Project; basePath:
   const feature = project.featured!;
   const primary = project.links[0];
   return (
-    <article className={`feature-card${feature.wide ? " is-wide" : ""}`}>
+    <article className="feature-card">
       <figure className={`feature-media${feature.fit ? ` is-${feature.fit}` : ""}`}>
         <Image src={`${basePath}/${feature.image}`} alt={feature.alt} width={1200} height={750} loading="lazy" unoptimized />
       </figure>
