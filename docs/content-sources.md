@@ -4,7 +4,7 @@
 
 ## 2026-12-06 精選作品截圖
 
-作品區新增 6 張精選卡片（karaoke-battle、TrackMate、HT-76、music-detection、ktv-charts、Semitone），其餘作品留在可篩選的「更多作品」列表。圖片位於 `public/featured/`，轉為 1200px 寬 WebP 並延遲載入，共約 210KB。
+作品區精選卡片共 10 張：karaoke-battle、TrackMate、HT-76、plugin-analyzer、music-detection、ktv-charts、duet-arranger、Semitone、ai-interview、software-salary（後 4 項於同日追加）。其餘作品留在可篩選的「更多作品」列表。圖片位於 `public/featured/`，轉為 1200px 寬 WebP 並延遲載入，共約 350KB。
 
 | 圖片 | 來源 |
 | --- | --- |
@@ -14,6 +14,10 @@
 | music-detection.webp | 2026-12-06 截取 https://hikari-tsai.github.io/music-detection/ 首頁 |
 | ktv-charts.webp | 2026-12-06 截取 https://hikari-tsai.github.io/ktv-charts/ 首頁（當日排行資料） |
 | semitone.webp | 2026-12-06 截取 https://hikari-tsai.github.io/Semitone/ 首頁 |
+| ai-interview.webp | 2026-12-06 截取 https://hikari-tsai.github.io/ai-interview/ 首頁 |
+| software-salary.webp | 2026-12-06 截取 https://hikari-tsai.github.io/software-salary/ 首頁，等數字動畫結束後擷取（顯示網站當日資料） |
+| duet-arranger.webp | 2026-12-06 在 https://hikari-tsai.github.io/duet-arranger/ 按「範例」載入內建歌詞再按「分配」，以該結果畫面重新渲染截圖（首頁未操作時只有空白表單） |
+| plugin-analyzer.webp | plugin-analyzer repo 的 `Resources/icon.png`（App 圖示）。目前沒有公開的介面截圖，有正式畫面後應替換 |
 
 HF Space 頁面截圖只有空白上傳表單，無法呈現功能，因此 Hugging Face Spaces 不列為精選，維持在列表中以連結呈現。桌面 App 與外掛只用 README 中已公開的畫面，不另行製作示意圖。
 

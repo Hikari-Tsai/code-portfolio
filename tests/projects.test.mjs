@@ -100,9 +100,12 @@ test("project filters render with every project visible by default", () => {
   assert.doesNotMatch(work, /<article\b[^>]*class="project[^"]*"[^>]*hidden/);
 });
 
-test("features six projects with lazy-loaded screenshots that exist in the export", () => {
-  const featured = [...work.matchAll(/<article\b[^>]*class="feature-card"[^>]*>([\s\S]*?)<\/article>/g)].map(match => match[1]);
-  assert.equal(featured.length, 6);
+test("features ten projects with lazy-loaded screenshots that exist in the export", () => {
+  const featured = [...work.matchAll(/<article\b[^>]*class="feature-card[^"]*"[^>]*>([\s\S]*?)<\/article>/g)].map(match => match[1]);
+  assert.equal(featured.length, 10);
+  for (const repo of ["plugin-analyzer", "ai-interview", "software-salary", "duet-arranger"]) {
+    assert.ok(featured.some(card => card.includes(`href="https://github.com/Hikari-Tsai/${repo}"`)), `${repo} should be featured`);
+  }
   for (const card of featured) {
     const img = card.match(/<img\b[^>]*>/)?.[0] ?? "";
     assert.match(img, /loading="lazy"/);

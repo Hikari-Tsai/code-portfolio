@@ -30,14 +30,19 @@ export function LinkChips({ links, owner }: { links: ProjectLink[]; owner: strin
   );
 }
 
-const featuredOrder = ["karaoke-battle", "TrackMate", "HT-76", "music-detection", "ktv-charts", "Semitone"];
+const featuredOrder = [
+  "karaoke-battle", "TrackMate",
+  "HT-76", "plugin-analyzer",
+  "music-detection", "ktv-charts", "duet-arranger",
+  "Semitone", "ai-interview", "software-salary",
+];
 
 function FeatureCard({ project, basePath, index }: { project: Project; basePath: string; index: number }) {
   const feature = project.featured!;
   const primary = project.links[0];
   return (
-    <article className="feature-card">
-      <figure className={`feature-media${feature.fit === "contain" ? " is-contain" : ""}`}>
+    <article className={`feature-card${feature.wide ? " is-wide" : ""}`}>
+      <figure className={`feature-media${feature.fit ? ` is-${feature.fit}` : ""}`}>
         <Image src={`${basePath}/${feature.image}`} alt={feature.alt} width={1200} height={750} loading="lazy" unoptimized />
       </figure>
       <div className="feature-body">

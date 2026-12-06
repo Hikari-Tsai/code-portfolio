@@ -12,7 +12,7 @@ export type Project = {
   stack: string[];
   links: ProjectLink[];
   visibility?: string;
-  featured?: { image: string; alt: string; fit?: "contain" };
+  featured?: { image: string; alt: string; fit?: "contain" | "icon"; wide?: boolean };
 };
 
 export const categories: { id: Category | "all"; label: string }[] = [
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     description:
       "以 Flutter 與 C++ 原生引擎在本機完成人聲分離、旋律轉譜、即時音高與演唱評分。2.0 加入 Whisper 歌詞對時、合唱模式、伴奏對齊、OBS 歌單與直播應援；對戰功能尚未開放。使用上游預訓練模型，GAME 權重受非商業授權限制。",
     stack: ["Flutter / Dart", "C++ / FFI", "ONNX Runtime"],
-    featured: { image: "featured/karaoke-battle.webp", alt: "Karaoke Battle 演唱畫面：捲動音符、即時音高曲線、判定文字與歌詞字幕" },
+    featured: { image: "featured/karaoke-battle.webp", alt: "Karaoke Battle 演唱畫面：捲動音符、即時音高曲線、判定文字與歌詞字幕", wide: true },
     links: [
       github("karaoke-battle"),
       site("karaoke-battle"),
@@ -106,6 +106,7 @@ export const projects: Project[] = [
     description:
       "把獨唱歌詞分成 A／B／合唱三部並匯出 KTV 字幕，以自行訓練的梯度提升樹搭配動態規劃平衡兩人演唱時間。只看歌詞與時間、不看音高；與原唱分配的一致度有限，訓練資料不公開。",
     stack: ["scikit-learn", "ONNX", "Dynamic Programming"],
+    featured: { image: "featured/duet-arranger.webp", alt: "對唱分配器網站：範例歌詞分成 A／B／合唱，顯示兩人秒數與換人次數" },
     links: [github("duet-arranger"), site("duet-arranger"), space("duet-arranger", "HF Space"), model("duet-arranger", "模型")],
   },
   {
@@ -125,6 +126,7 @@ export const projects: Project[] = [
     description:
       "量測 VST3／AU 外掛的頻率響應、THD／IMD、aliasing、動態、殘響與 CPU，並提供 CLI 與 MCP 介面。依公開 DSP 方法撰寫；二進位檔含 JUCE（AGPLv3），AAX 未簽署，部分動態量測為近似值。",
     stack: ["C++20 / JUCE", "DSP Measurement", "MCP"],
+    featured: { image: "featured/plugin-analyzer.webp", alt: "Plugin Analyzer 應用程式圖示：頻率響應曲線與諧波失真柱狀圖", fit: "icon" },
     links: [github("plugin-analyzer"), release("plugin-analyzer")],
   },
   {
@@ -134,7 +136,7 @@ export const projects: Project[] = [
     description:
       "基於 JUCE 與開源 fetcomp-dsp 核心開發 1176 風格壓縮器，提供 Rack／Dynamic 介面、電平計量與參數自動化。Rev H 為未經實機校準的實驗模型，AAX 發行與宿主驗證仍有限制。",
     stack: ["C++ / JUCE", "FET DSP", "VST3 / AU / AAX"],
-    featured: { image: "featured/ht-76.webp", alt: "HT-76 Rev D 黑色機架介面：輸入輸出旋鈕、Attack／Release、Ratio 按鈕與 VU 表", fit: "contain" },
+    featured: { image: "featured/ht-76.webp", alt: "HT-76 Rev D 黑色機架介面：輸入輸出旋鈕、Attack／Release、Ratio 按鈕與 VU 表", fit: "contain", wide: true },
     links: [github("HT-76"), release("HT-76")],
   },
   {
@@ -183,6 +185,7 @@ export const projects: Project[] = [
     description:
       "將上游 Outcome School 面試題庫整理成中、英、日文學習卡，保留原始來源與 AI 輔助解答，透過 GitHub Actions 增量更新。AI 解答可能有誤，許多題目仍待補；以 Astro／TypeScript 建立靜態網站。",
     stack: ["Astro", "TypeScript", "Structured Outputs"],
+    featured: { image: "featured/ai-interview.webp", alt: "Recall AI 面試題卡網站：主題篩選、598 道題目與第一題的題卡" },
     links: [github("ai-interview"), site("ai-interview")],
   },
   {
@@ -192,6 +195,7 @@ export const projects: Project[] = [
     description:
       "整理社群自填的台灣軟體工程師薪資問卷，依年資、職務與公司類型比較年薪分布，並提供公司排行與面試建議。資料匿名且未經查證，排行是本站自訂權重，不代表公司優劣。",
     stack: ["React / TypeScript", "Python ETL", "Data Viz"],
+    featured: { image: "featured/software-salary.webp", alt: "軟工薪資透視網站首頁：台灣軟體工程師年薪中位數與百分位分布" },
     links: [github("software-salary"), site("software-salary")],
   },
   {
