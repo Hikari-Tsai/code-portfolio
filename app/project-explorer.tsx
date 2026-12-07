@@ -3,6 +3,15 @@
 import Image from "next/image";
 import { useState } from "react";
 import { categories, type Category, type Project, type ProjectLink } from "./content";
+import githubStars from "../data/github-stars.json";
+
+// Refreshed daily by .github/workflows/sync-stars.yml. A single star is usually the owner's own, so it stays hidden.
+const MIN_STARS_SHOWN = 2;
+const starCount = (link: ProjectLink) => {
+  if (link.kind !== "github") return 0;
+  const repo = link.href.match(/^https:\/\/github\.com\/Hikari-Tsai\/([^/]+)$/)?.[1];
+  return repo ? ((githubStars as Record<string, number>)[repo] ?? 0) : 0;
+};
 
 const linkIcon: Record<ProjectLink["kind"], string> = {
   github: "GH",
@@ -17,15 +26,21 @@ export function LinkChips({ links, owner }: { links: ProjectLink[]; owner: strin
   if (!links.length) return null;
   return (
     <ul className="link-chips" aria-label={`${owner} 的連結`}>
-      {links.map((link) => (
-        <li key={link.href}>
-          <a className={`link-chip link-${link.kind}`} href={link.href} target="_blank" rel="noreferrer">
-            <i aria-hidden="true">{linkIcon[link.kind]}</i>
-            {link.label}
-            <span aria-hidden="true">↗</span>
-          </a>
-        </li>
-      ))}
+      {links.map((link) => {
+        const stars = starCount(link);
+        return (
+          <li key={link.href}>
+            <a className={`link-chip link-${link.kind}`} href={link.href} target="_blank" rel="noreferrer">
+              <i aria-hidden="true">{linkIcon[link.kind]}</i>
+              {link.label}
+              {stars >= MIN_STARS_SHOWN && (
+                <b className="link-stars"><em aria-hidden="true">★</em>{stars}<small className="sr-only"> 顆星</small></b>
+              )}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        );
+      })}
     </ul>
   );
 }

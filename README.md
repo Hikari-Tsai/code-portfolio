@@ -45,6 +45,10 @@ Portfolio data (projects with their GitHub, live-site, release and Hugging Face 
 
 Pushes go directly to `main`; there is no staging branch.
 
+### GitHub star counts
+
+GitHub link chips show the repository's star count (counts below 2 are hidden, since a single star is usually the owner's own). The counts live in `data/github-stars.json` and are refreshed by `.github/workflows/sync-stars.yml` once a day at 02:17 Taiwan time (18:17 UTC). The workflow runs `scripts/sync-stars.mjs`; when a count changed it commits the JSON to `main` and starts `deploy-pages.yml`, otherwise it does nothing. Run it on demand from the Actions tab, or locally with `GH_TOKEN=$(gh auth token) node scripts/sync-stars.mjs`.
+
 ## PR-Agent review
 
 `.github/workflows/pr-agent.yml` runs the open-source [Qodo PR-Agent](https://github.com/qodo-ai/pr-agent) on non-draft pull requests targeting `main`, when opened, reopened, marked ready, or updated with commits. It reviews same-repository PRs only and ignores bot-generated events. Reviews are written in Traditional Chinese, with automatic description rewriting and code suggestions disabled.

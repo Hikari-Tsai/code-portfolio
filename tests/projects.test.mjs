@@ -115,3 +115,22 @@ test("features eleven projects with lazy-loaded screenshots that exist in the ex
     assert.ok((card.match(/<a\b/g) ?? []).length >= 2);
   }
 });
+
+test("GitHub chips show synced star counts, hiding zero and single stars", () => {
+  const stars = JSON.parse(readFileSync(new URL("../data/github-stars.json", import.meta.url), "utf8"));
+  assert.ok(Object.keys(stars).length > 0 && Object.values(stars).every(Number.isInteger), "star data must be a repo → integer map");
+  const chips = [...work.matchAll(/<a class="link-chip link-github" href="https:\/\/github\.com\/Hikari-Tsai\/([^"/]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  assert.ok(chips.length > 10);
+  let shown = 0;
+  for (const [, repo, body] of chips) {
+    const count = stars[repo] ?? 0;
+    const badge = body.match(/class="link-stars"[\s\S]*?<\/em>(\d+)<small class="sr-only"> 顆星<\/small>/);
+    if (count >= 2) {
+      assert.equal(Number(badge?.[1]), count, `${repo} should show ${count} stars`);
+      shown++;
+    } else {
+      assert.equal(badge, null, `${repo} has ${count} star(s) and should not show a badge`);
+    }
+  }
+  assert.ok(shown > 0, "at least one project should show its star count");
+});
