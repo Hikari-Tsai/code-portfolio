@@ -116,17 +116,19 @@ test("features eleven projects with lazy-loaded screenshots that exist in the ex
   }
 });
 
-test("GitHub chips show synced star counts, hiding zero and single stars", () => {
+test("project titles show synced GitHub star counts with an icon, hiding zero and single stars", () => {
   const stars = JSON.parse(readFileSync(new URL("../data/github-stars.json", import.meta.url), "utf8"));
   assert.ok(Object.keys(stars).length > 0 && Object.values(stars).every(Number.isInteger), "star data must be a repo → integer map");
-  const chips = [...work.matchAll(/<a class="link-chip link-github" href="https:\/\/github\.com\/Hikari-Tsai\/([^"/]+)"[^>]*>([\s\S]*?)<\/a>/g)];
-  assert.ok(chips.length > 10);
+  assert.doesNotMatch(html, /class="link-chip[^"]*"[^>]*>(?:(?!<\/a>)[\s\S])*star-badge/, "stars belong next to titles, not inside link chips");
   let shown = 0;
-  for (const [, repo, body] of chips) {
+  for (const card of cards) {
+    const repo = card.match(/class="link-chip link-github" href="https:\/\/github\.com\/Hikari-Tsai\/([^"/]+)"/)?.[1];
+    if (!repo) continue;
+    const title = card.match(/<h3>([\s\S]*?)<\/h3>/)?.[1] ?? "";
+    const badge = title.match(/class="star-badge"[^>]*>\s*<svg[\s\S]*?<\/svg>(\d+)<span class="sr-only"> 顆 GitHub 星星<\/span>/);
     const count = stars[repo] ?? 0;
-    const badge = body.match(/class="link-stars"[\s\S]*?<\/em>(\d+)<small class="sr-only"> 顆星<\/small>/);
     if (count >= 2) {
-      assert.equal(Number(badge?.[1]), count, `${repo} should show ${count} stars`);
+      assert.equal(Number(badge?.[1]), count, `${repo} title should show ${count} stars`);
       shown++;
     } else {
       assert.equal(badge, null, `${repo} has ${count} star(s) and should not show a badge`);

@@ -68,26 +68,40 @@ const linkIcon: Record<ProjectLink["kind"], string> = {
 };
 
 export function LinkChips({ links, owner }: { links: ProjectLink[]; owner: string }) {
-  const allStars = useStars();
   if (!links.length) return null;
   return (
     <ul className="link-chips" aria-label={`${owner} 的連結`}>
-      {links.map((link) => {
-        const stars = starCount(link, allStars);
-        return (
-          <li key={link.href}>
-            <a className={`link-chip link-${link.kind}`} href={link.href} target="_blank" rel="noreferrer">
-              <i aria-hidden="true">{linkIcon[link.kind]}</i>
-              {link.label}
-              {stars >= MIN_STARS_SHOWN && (
-                <b className="link-stars"><em aria-hidden="true">★</em>{stars}<small className="sr-only"> 顆星</small></b>
-              )}
-              <span aria-hidden="true">↗</span>
-            </a>
-          </li>
-        );
-      })}
+      {links.map((link) => (
+        <li key={link.href}>
+          <a className={`link-chip link-${link.kind}`} href={link.href} target="_blank" rel="noreferrer">
+            <i aria-hidden="true">{linkIcon[link.kind]}</i>
+            {link.label}
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
     </ul>
+  );
+}
+
+// GitHub's star-fill octicon (MIT).
+const StarIcon = () => (
+  <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z" />
+  </svg>
+);
+
+function StarBadge({ project }: { project: Project }) {
+  const allStars = useStars();
+  const githubLink = project.links.find((link) => link.kind === "github");
+  const stars = githubLink ? starCount(githubLink, allStars) : 0;
+  if (stars < MIN_STARS_SHOWN) return null;
+  return (
+    <span className="star-badge" title={`GitHub 星星數：${stars}`}>
+      <StarIcon />
+      {stars}
+      <span className="sr-only"> 顆 GitHub 星星</span>
+    </span>
   );
 }
 
@@ -108,7 +122,7 @@ function FeatureCard({ project, basePath, index }: { project: Project; basePath:
       </figure>
       <div className="feature-body">
         <div className="feature-meta"><span>{String(index + 1).padStart(2, "0")}</span><small>{project.type}</small></div>
-        <h3><a href={primary.href} target="_blank" rel="noreferrer">{project.name}</a></h3>
+        <h3><a href={primary.href} target="_blank" rel="noreferrer">{project.name}</a><StarBadge project={project} /></h3>
         <p>{project.description}</p>
         <LinkChips links={project.links} owner={project.name} />
         <ul className="project-stack">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
@@ -158,7 +172,7 @@ export default function ProjectExplorer({ projects: allProjects, basePath }: { p
                 <small>{project.type}</small>
                 <h3>
                   {primary ? (
-                    <a href={primary.href} target="_blank" rel="noreferrer">{project.name}</a>
+                    <><a href={primary.href} target="_blank" rel="noreferrer">{project.name}</a><StarBadge project={project} /></>
                   ) : (
                     project.name
                   )}
