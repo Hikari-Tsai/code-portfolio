@@ -79,7 +79,7 @@ export default function Home() {
         <div className="section-label"><span>02</span> FIELD NOTES</div>
         <div className="manifesto-copy">
           <p>用音樂人的經驗，思考軟體怎麼被使用。</p>
-          <h2>寫模型，也做音樂。<br />關注<span>聲音處理與創作流程</span>的每個環節。</h2>
+          <h2>訓練模型，也做音樂。<br />關注<span>AI,DSP與創作流程</span>的每個環節。</h2>
         </div>
       </section>
 
