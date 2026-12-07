@@ -49,7 +49,7 @@ Pushes go directly to `main`; there is no staging branch.
 
 Project titles show the repository's GitHub star count with a star icon (counts below 2 are hidden, since a single star is usually the owner's own). The counts live in `data/github-stars.json` and are refreshed by `.github/workflows/sync-stars.yml` once a day at 02:17 Taiwan time (18:17 UTC). The workflow runs `scripts/sync-stars.mjs`; when a count changed it commits the JSON to `main` and starts `deploy-pages.yml`, otherwise it does nothing. Run it on demand from the Actions tab, or locally with `GH_TOKEN=$(gh auth token) node scripts/sync-stars.mjs`.
 
-The page renders the snapshot first, then the browser fetches live counts once from the public GitHub API (`/users/Hikari-Tsai/repos`, no token) and caches them in `sessionStorage` for 15 minutes. Unauthenticated requests are limited to 60 per hour per visitor IP; if the request fails or is rate-limited, the snapshot stays. Never put a GitHub token in the frontend.
+The page renders the snapshot first, then, once the work section scrolls near the viewport, the browser fetches live counts once from the public GitHub API (`/users/Hikari-Tsai/repos`, no token) and caches them in `sessionStorage` for 15 minutes. Unauthenticated requests are limited to 60 per hour per visitor IP; if the request fails or is rate-limited, the snapshot stays. Never put a GitHub token in the frontend.
 
 ## PR-Agent review
 

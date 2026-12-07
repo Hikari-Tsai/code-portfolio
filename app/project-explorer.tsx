@@ -8,9 +8,10 @@ import githubStars from "../data/github-stars.json";
 type Stars = Record<string, number>;
 
 // Star counts render first from the daily snapshot (.github/workflows/sync-stars.yml), so the static
-// HTML and hydration match. After load the browser asks the public GitHub API once — no token, so
-// 60 requests per hour per visitor IP — and caches the answer for the session. If that request
-// fails or is rate-limited, the snapshot stays. A single star is usually the owner's own, so it stays hidden.
+// HTML and hydration match. When the work section comes near the viewport, the browser asks the public
+// GitHub API once — no token, so 60 requests per hour per visitor IP — and caches the answer for the
+// session. If that request fails or is rate-limited, the snapshot stays. A single star is usually the
+// owner's own, so it stays hidden.
 const MIN_STARS_SHOWN = 2;
 const STAR_CACHE_KEY = "gh-stars-v1";
 const STAR_CACHE_MS = 15 * 60 * 1000;
@@ -24,11 +25,7 @@ function publishStars(stars: Stars) {
   starListeners.forEach((listener) => listener());
 }
 
-async function loadLiveStars() {
-  try {
-    const cached = JSON.parse(sessionStorage.getItem(STAR_CACHE_KEY) ?? "null") as { at: number; stars: Stars } | null;
-    if (cached && Date.now() - cached.at < STAR_CACHE_MS) return publishStars(cached.stars);
-  } catch {}
+async function fetchLiveStars() {
   try {
     const res = await fetch("https://api.github.com/users/Hikari-Tsai/repos?type=owner&per_page=100", {
       headers: { Accept: "application/vnd.github+json" },
@@ -41,14 +38,33 @@ async function loadLiveStars() {
   } catch {}
 }
 
+function startLiveStars() {
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(STAR_CACHE_KEY) ?? "null") as { at: number; stars: Stars } | null;
+    if (cached && Date.now() - cached.at < STAR_CACHE_MS) return publishStars(cached.stars);
+  } catch {}
+  const work = document.getElementById("work");
+  if (!work || !("IntersectionObserver" in window)) return void fetchLiveStars();
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    void fetchLiveStars();
+  }, { rootMargin: "200px 0px" });
+  observer.observe(work);
+}
+
 function subscribeStars(listener: () => void) {
   starListeners.add(listener);
   if (!starFetchStarted) {
     starFetchStarted = true;
-    void loadLiveStars();
+    queueMicrotask(startLiveStars);
   }
   return () => { starListeners.delete(listener); };
 }
+
+// 1234 → "1.2k", matching how GitHub abbreviates counts.
+const compactNumber = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+const formatStars = (stars: number) => compactNumber.format(stars).toLowerCase();
 
 const useStars = () => useSyncExternalStore(subscribeStars, () => liveStars, () => snapshotStars);
 
@@ -99,8 +115,8 @@ function StarBadge({ project }: { project: Project }) {
   return (
     <span className="star-badge" title={`GitHub 星星數：${stars}`}>
       <StarIcon />
-      {stars}
-      <span className="sr-only"> 顆 GitHub 星星</span>
+      <span aria-hidden="true">{formatStars(stars)}</span>
+      <span className="sr-only">{`${stars} 顆 GitHub 星星`}</span>
     </span>
   );
 }
@@ -122,7 +138,10 @@ function FeatureCard({ project, basePath, index }: { project: Project; basePath:
       </figure>
       <div className="feature-body">
         <div className="feature-meta"><span>{String(index + 1).padStart(2, "0")}</span><small>{project.type}</small></div>
-        <h3><a href={primary.href} target="_blank" rel="noreferrer">{project.name}</a><StarBadge project={project} /></h3>
+        <div className="title-row">
+          <h3><a href={primary.href} target="_blank" rel="noreferrer">{project.name}</a></h3>
+          <StarBadge project={project} />
+        </div>
         <p>{project.description}</p>
         <LinkChips links={project.links} owner={project.name} />
         <ul className="project-stack">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
@@ -170,13 +189,12 @@ export default function ProjectExplorer({ projects: allProjects, basePath }: { p
               <span className="project-index">{String(index + featured.length + 1).padStart(2, "0")}</span>
               <div className="project-title">
                 <small>{project.type}</small>
-                <h3>
-                  {primary ? (
-                    <><a href={primary.href} target="_blank" rel="noreferrer">{project.name}</a><StarBadge project={project} /></>
-                  ) : (
-                    project.name
-                  )}
-                </h3>
+                <div className="title-row">
+                  <h3>
+                    {primary ? <a href={primary.href} target="_blank" rel="noreferrer">{project.name}</a> : project.name}
+                  </h3>
+                  <StarBadge project={project} />
+                </div>
               </div>
               <div className="project-body">
                 <p>{project.description}</p>

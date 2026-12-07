@@ -116,7 +116,7 @@ test("features eleven projects with lazy-loaded screenshots that exist in the ex
   }
 });
 
-test("project titles show synced GitHub star counts with an icon, hiding zero and single stars", () => {
+test("project titles are followed by synced GitHub star counts with an icon, hiding zero and single stars", () => {
   const stars = JSON.parse(readFileSync(new URL("../data/github-stars.json", import.meta.url), "utf8"));
   assert.ok(Object.keys(stars).length > 0 && Object.values(stars).every(Number.isInteger), "star data must be a repo → integer map");
   assert.doesNotMatch(html, /class="link-chip[^"]*"[^>]*>(?:(?!<\/a>)[\s\S])*star-badge/, "stars belong next to titles, not inside link chips");
@@ -124,11 +124,14 @@ test("project titles show synced GitHub star counts with an icon, hiding zero an
   for (const card of cards) {
     const repo = card.match(/class="link-chip link-github" href="https:\/\/github\.com\/Hikari-Tsai\/([^"/]+)"/)?.[1];
     if (!repo) continue;
-    const title = card.match(/<h3>([\s\S]*?)<\/h3>/)?.[1] ?? "";
-    const badge = title.match(/class="star-badge"[^>]*>\s*<svg[\s\S]*?<\/svg>(\d+)<span class="sr-only"> 顆 GitHub 星星<\/span>/);
+    const titleRow = card.match(/<div class="title-row">([\s\S]*?)<\/div>/)?.[1] ?? "";
+    assert.doesNotMatch(titleRow.match(/<h3>[\s\S]*?<\/h3>/)?.[0] ?? "", /star-badge/, `${repo} heading should hold only the name`);
+    const badge = titleRow.match(/<\/h3><span class="star-badge"[^>]*>\s*<svg[\s\S]*?<\/svg><span aria-hidden="true">([^<]+)<\/span><span class="sr-only">(\d+) 顆 GitHub 星星<\/span>/);
     const count = stars[repo] ?? 0;
     if (count >= 2) {
-      assert.equal(Number(badge?.[1]), count, `${repo} title should show ${count} stars`);
+      assert.equal(Number(badge?.[2]), count, `${repo} title should announce ${count} stars`);
+      assert.equal(badge[1], count < 1000 ? String(count) : badge[1], "counts under 1000 are shown in full");
+      assert.match(badge[1], /^\d+(\.\d)?k?$/, "large counts are abbreviated like 1.2k");
       shown++;
     } else {
       assert.equal(badge, null, `${repo} has ${count} star(s) and should not show a badge`);
