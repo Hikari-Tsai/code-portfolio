@@ -1,16 +1,61 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { categories, type Category, type Project, type ProjectLink } from "./content";
 import githubStars from "../data/github-stars.json";
 
-// Refreshed daily by .github/workflows/sync-stars.yml. A single star is usually the owner's own, so it stays hidden.
+type Stars = Record<string, number>;
+
+// Star counts render first from the daily snapshot (.github/workflows/sync-stars.yml), so the static
+// HTML and hydration match. After load the browser asks the public GitHub API once — no token, so
+// 60 requests per hour per visitor IP — and caches the answer for the session. If that request
+// fails or is rate-limited, the snapshot stays. A single star is usually the owner's own, so it stays hidden.
 const MIN_STARS_SHOWN = 2;
-const starCount = (link: ProjectLink) => {
+const STAR_CACHE_KEY = "gh-stars-v1";
+const STAR_CACHE_MS = 15 * 60 * 1000;
+const snapshotStars = githubStars as Stars;
+let liveStars: Stars = snapshotStars;
+let starFetchStarted = false;
+const starListeners = new Set<() => void>();
+
+function publishStars(stars: Stars) {
+  liveStars = { ...snapshotStars, ...stars };
+  starListeners.forEach((listener) => listener());
+}
+
+async function loadLiveStars() {
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(STAR_CACHE_KEY) ?? "null") as { at: number; stars: Stars } | null;
+    if (cached && Date.now() - cached.at < STAR_CACHE_MS) return publishStars(cached.stars);
+  } catch {}
+  try {
+    const res = await fetch("https://api.github.com/users/Hikari-Tsai/repos?type=owner&per_page=100", {
+      headers: { Accept: "application/vnd.github+json" },
+    });
+    if (!res.ok) return;
+    const repos = (await res.json()) as { name: string; stargazers_count: number }[];
+    const stars = Object.fromEntries(repos.map((repo) => [repo.name, repo.stargazers_count]));
+    try { sessionStorage.setItem(STAR_CACHE_KEY, JSON.stringify({ at: Date.now(), stars })); } catch {}
+    publishStars(stars);
+  } catch {}
+}
+
+function subscribeStars(listener: () => void) {
+  starListeners.add(listener);
+  if (!starFetchStarted) {
+    starFetchStarted = true;
+    void loadLiveStars();
+  }
+  return () => { starListeners.delete(listener); };
+}
+
+const useStars = () => useSyncExternalStore(subscribeStars, () => liveStars, () => snapshotStars);
+
+const starCount = (link: ProjectLink, stars: Stars) => {
   if (link.kind !== "github") return 0;
   const repo = link.href.match(/^https:\/\/github\.com\/Hikari-Tsai\/([^/]+)$/)?.[1];
-  return repo ? ((githubStars as Record<string, number>)[repo] ?? 0) : 0;
+  return repo ? (stars[repo] ?? 0) : 0;
 };
 
 const linkIcon: Record<ProjectLink["kind"], string> = {
@@ -23,11 +68,12 @@ const linkIcon: Record<ProjectLink["kind"], string> = {
 };
 
 export function LinkChips({ links, owner }: { links: ProjectLink[]; owner: string }) {
+  const allStars = useStars();
   if (!links.length) return null;
   return (
     <ul className="link-chips" aria-label={`${owner} 的連結`}>
       {links.map((link) => {
-        const stars = starCount(link);
+        const stars = starCount(link, allStars);
         return (
           <li key={link.href}>
             <a className={`link-chip link-${link.kind}`} href={link.href} target="_blank" rel="noreferrer">
