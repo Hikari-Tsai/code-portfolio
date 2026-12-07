@@ -2,6 +2,18 @@
 
 最近核對日期：2026-12-02（Asia/Taipei）。依 GitHub README、Hugging Face 模型卡／Space 說明、提交紀錄與使用者提供的經歷更新網站文字，不代表重新執行過各專案的產品測試。
 
+## 2026-12-07 精選卡片改用動畫
+
+有 GIF 的 5 個 repo 改用 README 中的 GIF，轉成動態 WebP（`*-anim.webp`，fps 12–15，寬 640–800px），從 2–6MB 降到 0.5–1.1MB，延遲載入。訪客開啟「減少動態效果」時改顯示同一段動畫的靜態影格。music-detection、ktv-charts、duet-arranger、Semitone、ai-interview、software-salary 的 repo 沒有 GIF，維持網站截圖。
+
+| 動畫 | 來源（固定版本） | 靜態影格 |
+| --- | --- | --- |
+| karaoke-battle-anim.webp | [karaoke-battle @ b22b61f](https://github.com/Hikari-Tsai/karaoke-battle/blob/b22b61f/README.md) `docs/media/sing.gif`（示範歌曲為 Josh Woodward〈Swansong〉，CC BY） | 沿用第 5.4 秒影格 |
+| trackmate-anim.webp | [TrackMate @ 30a5e1b](https://github.com/Hikari-Tsai/TrackMate/blob/30a5e1b/README.md) `docs/images/demo-recognise.gif`，裁掉左側 Finder，只留 TrackMate 視窗 | 第 14 秒（辨識完成） |
+| ht-76-anim.webp | [HT-76 @ 6b771d4](https://github.com/Hikari-Tsai/HT-76/blob/6b771d4/README.md) `docs/images/dynamic-revd.gif`（Rev D Dynamic 介面） | 第 4 秒 |
+| plugin-analyzer-anim.webp | [plugin-analyzer @ 5117fbb](https://github.com/Hikari-Tsai/plugin-analyzer/blob/5117fbb/README.md) `docs/images/measure.gif`。這是 README 的流程示意動畫，不是實際介面錄影，alt 標明「示意動畫」；取代原本的 App 圖示 | 第 5 秒 |
+| svs-video-anim.webp | [svs-video @ 3931fa6](https://github.com/Hikari-Tsai/svs-video/blob/3931fa6/README.md) `assets/demo.gif`（原創示範曲） | 沿用第 3 秒影格 |
+
 ## 2026-12-06 新增 svs-video
 
 svs-video 於 2026-12-03 公開，晚於 12-02 的爬取，本次補進作品並列為精選（作品 24 項、精選 11 張）。描述依 [README @ 3931fa6](https://github.com/Hikari-Tsai/svs-video/blob/3931fa6eff5e405f9fe4af8684437f937da44080/README.md)：讀 .ustx 的音符、音高與曲速，輸出鋼琴捲簾、F0 唱法曲線與逐字歌詞影片，含分軌音量與 Hall 殘響，以 HyperFrames 與 FFmpeg 輸出 MP4，另有網頁介面。README 寫明只在 macOS + M1 Pro 測試，Windows／Linux 未驗證，卡片照實標註。它是 OpenUtau 的影片渲染工具，不是歌聲合成模型，因此不連到經歷中的「SVS 歌聲合成」卡片。無 GitHub Pages 與 Release，只連 GitHub。

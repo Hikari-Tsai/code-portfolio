@@ -12,7 +12,8 @@ export type Project = {
   stack: string[];
   links: ProjectLink[];
   visibility?: string;
-  featured?: { image: string; alt: string; fit?: "contain" | "icon" };
+  // `animated` (an animated WebP) plays in the card; `image` is the still shown when the visitor prefers reduced motion.
+  featured?: { image: string; animated?: string; alt: string; fit?: "contain" };
 };
 
 export const categories: { id: Category | "all"; label: string }[] = [
@@ -53,7 +54,7 @@ export const projects: Project[] = [
     description:
       "以 Flutter 與 C++ 原生引擎在本機完成人聲分離、旋律轉譜、即時音高與演唱評分。2.0 加入 Whisper 歌詞對時、合唱模式、伴奏對齊、OBS 歌單與直播應援；對戰功能尚未開放。使用上游預訓練模型，GAME 權重受非商業授權限制。",
     stack: ["Flutter / Dart", "C++ / FFI", "ONNX Runtime"],
-    featured: { image: "featured/karaoke-battle.webp", alt: "Karaoke Battle 演唱畫面：捲動音符、即時音高曲線、判定文字與歌詞字幕" },
+    featured: { image: "featured/karaoke-battle.webp", animated: "featured/karaoke-battle-anim.webp", alt: "Karaoke Battle 演唱畫面：捲動音符、即時音高曲線、判定文字與歌詞字幕" },
     links: [
       github("karaoke-battle"),
       site("karaoke-battle"),
@@ -69,7 +70,7 @@ export const projects: Project[] = [
     description:
       "結合檔名規則與本機 ONNX 模型（上游 Qwen3-Embedding、Meta PE-AV、Beat This!）辨識 stems，整理軌名、分類與顏色，偵測假立體聲及 BPM。可先試聽再透過 Avid PTSL 匯入 Pro Tools 並核對；Windows 僅有 CI 建置，仍待實機驗證。",
     stack: ["Flutter", "Python / ONNX", "Pro Tools PTSL"],
-    featured: { image: "featured/trackmate.webp", alt: "TrackMate 音軌列表：原始檔名、建議軌名、分類、顏色、信心度與 mono 選項" },
+    featured: { image: "featured/trackmate.webp", animated: "featured/trackmate-anim.webp", alt: "TrackMate 辨識示範：拖入音檔後逐軌辨識，列出建議軌名、分類、顏色、信心度與 BPM" },
     links: [github("TrackMate"), release("TrackMate"), space("pe-av-instrument-recognition", "樂器辨識 Space")],
   },
   {
@@ -126,7 +127,7 @@ export const projects: Project[] = [
     description:
       "把 OpenUtau 專案（.ustx）與匯出的人聲自動做成鋼琴捲簾、唱法 F0 曲線與逐字卡拉 OK 歌詞影片，含分軌混音與人聲殘響，以 HyperFrames 與 FFmpeg 輸出橫式或直式 MP4，也提供網頁介面。目前只在 macOS 上測試。",
     stack: ["Node.js", "HyperFrames / GSAP", "FFmpeg"],
-    featured: { image: "featured/svs-video.webp", alt: "svs-video 輸出畫面：鋼琴捲簾音符、發光的唱法曲線與逐字填色的日文歌詞" },
+    featured: { image: "featured/svs-video.webp", animated: "featured/svs-video-anim.webp", alt: "svs-video 輸出畫面：鋼琴捲簾音符、發光的唱法曲線與逐字填色的日文歌詞" },
     links: [github("svs-video")],
   },
   {
@@ -136,7 +137,7 @@ export const projects: Project[] = [
     description:
       "量測 VST3／AU 外掛的頻率響應、THD／IMD、aliasing、動態、殘響與 CPU，並提供 CLI 與 MCP 介面。依公開 DSP 方法撰寫；二進位檔含 JUCE（AGPLv3），AAX 未簽署，部分動態量測為近似值。",
     stack: ["C++20 / JUCE", "DSP Measurement", "MCP"],
-    featured: { image: "featured/plugin-analyzer.webp", alt: "Plugin Analyzer 應用程式圖示：頻率響應曲線與諧波失真柱狀圖", fit: "icon" },
+    featured: { image: "featured/plugin-analyzer.webp", animated: "featured/plugin-analyzer-anim.webp", alt: "Plugin Analyzer 量測流程示意動畫：測試訊號同時送進兩條插件 chain，頻譜與 THD 並排比較", fit: "contain" },
     links: [github("plugin-analyzer"), release("plugin-analyzer")],
   },
   {
@@ -146,7 +147,7 @@ export const projects: Project[] = [
     description:
       "基於 JUCE 與開源 fetcomp-dsp 核心開發 1176 風格壓縮器，提供 Rack／Dynamic 介面、電平計量與參數自動化。Rev H 為未經實機校準的實驗模型，AAX 發行與宿主驗證仍有限制。",
     stack: ["C++ / JUCE", "FET DSP", "VST3 / AU / AAX"],
-    featured: { image: "featured/ht-76.webp", alt: "HT-76 Rev D 黑色機架介面：輸入輸出旋鈕、Attack／Release、Ratio 按鈕與 VU 表", fit: "contain" },
+    featured: { image: "featured/ht-76.webp", animated: "featured/ht-76-anim.webp", alt: "HT-76 Rev D Dynamic 介面：輸入、輸出與增益衰減波形，電平表與 Attack／Release、Ratio 控制", fit: "contain" },
     links: [github("HT-76"), release("HT-76")],
   },
   {

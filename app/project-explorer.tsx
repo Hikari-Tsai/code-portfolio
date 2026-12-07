@@ -134,7 +134,14 @@ function FeatureCard({ project, basePath, index }: { project: Project; basePath:
   return (
     <article className="feature-card">
       <figure className={`feature-media${feature.fit ? ` is-${feature.fit}` : ""}`}>
-        <Image src={`${basePath}/${feature.image}`} alt={feature.alt} width={1200} height={750} loading="lazy" unoptimized />
+        {feature.animated ? (
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcSet={`${basePath}/${feature.image}`} />
+            <Image src={`${basePath}/${feature.animated}`} alt={feature.alt} width={1200} height={750} loading="lazy" unoptimized />
+          </picture>
+        ) : (
+          <Image src={`${basePath}/${feature.image}`} alt={feature.alt} width={1200} height={750} loading="lazy" unoptimized />
+        )}
       </figure>
       <div className="feature-body">
         <div className="feature-meta"><span>{String(index + 1).padStart(2, "0")}</span><small>{project.type}</small></div>

@@ -116,6 +116,20 @@ test("features eleven projects with lazy-loaded screenshots that exist in the ex
   }
 });
 
+test("animated featured cards fall back to a still image for reduced motion", () => {
+  const featured = [...work.matchAll(/<article\b[^>]*class="feature-card[^"]*"[^>]*>([\s\S]*?)<\/article>/g)].map(match => match[1]);
+  const animated = featured.filter(card => card.includes("<picture>"));
+  for (const repo of ["karaoke-battle", "TrackMate", "HT-76", "plugin-analyzer", "svs-video"]) {
+    assert.ok(animated.some(card => card.includes(`href="https://github.com/Hikari-Tsai/${repo}"`)), `${repo} should be animated`);
+  }
+  for (const card of animated) {
+    const still = card.match(/<source media="\(prefers-reduced-motion: reduce\)" srcSet="\/code-portfolio\/(featured\/[^"]+\.webp)"/)?.[1];
+    const moving = card.match(/<img\b[^>]*src="\/code-portfolio\/(featured\/[^"]+-anim\.webp)"/)?.[1];
+    assert.ok(still && moving && still !== moving, "each animation needs a separate still fallback");
+    for (const file of [still, moving]) assert.ok(existsSync(new URL(`../out/${file}`, import.meta.url)), `missing ${file}`);
+  }
+});
+
 test("project titles are followed by synced GitHub star counts with an icon, hiding zero and single stars", () => {
   const stars = JSON.parse(readFileSync(new URL("../data/github-stars.json", import.meta.url), "utf8"));
   assert.ok(Object.keys(stars).length > 0 && Object.values(stars).every(Number.isInteger), "star data must be a repo → integer map");
